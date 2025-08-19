@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input Data Jaminan Pascatambang</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .success-message {
+            animation: slideIn 0.3s ease-out;
+        }
+        @keyframes slideIn {
+            from { transform: translateY(-10px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">📊 Input Data Jaminan Pascatambang</h1>
+            <p class="text-gray-600">Masukkan data jaminan pascatambang untuk disimpan ke Google Spreadsheet</p>
+        </div>
+
+        <!-- Form Card -->
+        <div class="max-w-2xl mx-auto bg-white rounded-xl shadow-lg p-8">
+            <form id="jaminanForm" class="space-y-6">
+                <!-- Nama Perusahaan -->
+                <div>
+                    <label for="namaPerusahaan" class="block text-sm font-semibold text-gray-700 mb-2">
+                        🏢 Nama Perusahaan
+                    </label>
+                    <input 
+                        type="text" 
+                        id="namaPerusahaan" 
+                        name="namaPerusahaan"
+                        required
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
+                        placeholder="Masukkan nama perusahaan"
+                    >
+                </div>
+
+                <!-- Periode Perusahaan -->
+                <div>
+                    <label for="periodePerusahaan" class="block text-sm font-semibold text-gray-700 mb-2">
+                        📅 Periode Perusahaan
+                    </label>
+                    <input 
+                        type="text" 
+                        id="periodePerusahaan" 
+                        name="periodePerusahaan"
+                        required
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
+                        placeholder="Contoh: 2024-2025 atau Q1 2024"
+                    >
+                </div>
+
+                <!-- Total Jaminan -->
+                <div>
+                    <label for="totalJaminan" class="block text-sm font-semibold text-gray-700 mb-2">
+                        💰 Total Jaminan (Rp)
+                    </label>
+                    <input 
+                        type="number" 
+                        id="totalJaminan" 
+                        name="totalJaminan"
+                        required
+                        min="0"
+                        step="0.01"
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
+                        placeholder="Masukkan total jaminan dalam rupiah"
+                    >
+                </div>
+
+                <!-- Tanggal Jaminan -->
+                <div>
+                    <label for="tanggalJaminan" class="block text-sm font-semibold text-gray-700 mb-2">
+                        📆 Tanggal Jaminan
+                    </label>
+                    <input 
+                        type="date" 
+                        id="tanggalJaminan" 
+                        name="tanggalJaminan"
+                        required
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
+                    >
+                </div>
+
+                <!-- Submit Button -->
+                <div class="pt-4">
+                    <button 
+                        type="submit" 
+                        id="submitBtn"
+                        class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition-all duration-200 transform hover:scale-105 focus:ring-4 focus:ring-blue-200"
+                    >
+                        <span id="submitText">📤 Kirim Data ke Google Sheets</span>
+                        <span id="loadingText" class="hidden">⏳ Mengirim...</span>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Success Message -->
+            <div id="successMessage" class="hidden mt-6 p-4 bg-green-100 border border-green-400 text-green-700 rounded-lg success-message">
+                <div class="flex items-center">
+                    <span class="text-xl mr-2">✅</span>
+                    <span>Data berhasil dikirim ke Google Spreadsheet!</span>
+                </div>
+            </div>
+
+            <!-- Error Message -->
+            <div id="errorMessage" class="hidden mt-6 p-4 bg-red-100 border border-red-400 text-red-700 rounded-lg">
+                <div class="flex items-center">
+                    <span class="text-xl mr-2">❌</span>
+                    <span>Terjadi kesalahan. Silakan coba lagi.</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Instructions Card -->
+        <div class="max-w-2xl mx-auto mt-8 bg-yellow-50 border border-yellow-200 rounded-xl p-6">
+            <h3 class="text-lg font-semibold text-yellow-800 mb-3">📋 Petunjuk Penggunaan</h3>
+            <div class="text-yellow-700 space-y-2">
+                <p><strong>Demo Mode:</strong> Form ini dalam mode demo. Untuk menghubungkan ke Google Sheets yang sesungguhnya, Anda perlu:</p>
+                <ul class="list-disc list-inside ml-4 space-y-1">
+                    <li>Membuat Google Apps Script dengan Google Sheets API</li>
+                    <li>Mengatur webhook URL untuk menerima data</li>
+                    <li>Mengkonfigurasi izin akses spreadsheet</li>
+                </ul>
+                <p class="mt-3"><strong>Saat ini:</strong> Data akan ditampilkan di konsol browser untuk demonstrasi.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('jaminanForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = {
+                namaPerusahaan: document.getElementById('namaPerusahaan').value,
+                periodePerusahaan: document.getElementById('periodePerusahaan').value,
+                totalJaminan: document.getElementById('totalJaminan').value,
+                tanggalJaminan: document.getElementById('tanggalJaminan').value,
+                timestamp: new Date().toISOString()
+            };
+
+            // Show loading state
+            const submitBtn = document.getElementById('submitBtn');
+            const submitText = document.getElementById('submitText');
+            const loadingText = document.getElementById('loadingText');
+            const successMessage = document.getElementById('successMessage');
+            const errorMessage = document.getElementById('errorMessage');
+
+            submitBtn.disabled = true;
+            submitText.classList.add('hidden');
+            loadingText.classList.remove('hidden');
+            successMessage.classList.add('hidden');
+            errorMessage.classList.add('hidden');
+
+            // Simulate API call (replace with actual Google Sheets integration)
+            setTimeout(() => {
+                try {
+                    // In a real implementation, you would send data to Google Apps Script
+                    // Example: fetch('YOUR_GOOGLE_APPS_SCRIPT_URL', { method: 'POST', body: JSON.stringify(formData) })
+                    
+                    console.log('Data yang akan dikirim ke Google Sheets:', formData);
+                    
+                    // Show success message
+                    successMessage.classList.remove('hidden');
+                    
+                    // Reset form
+                    document.getElementById('jaminanForm').reset();
+                    
+                    // Format and display data for demo
+                    const formattedData = `
+Data Jaminan Pascatambang:
+- Nama Perusahaan: ${formData.namaPerusahaan}
+- Periode: ${formData.periodePerusahaan}
+- Total Jaminan: Rp ${parseInt(formData.totalJaminan).toLocaleString('id-ID')}
+- Tanggal Jaminan: ${new Date(formData.tanggalJaminan).toLocaleDateString('id-ID')}
+- Waktu Input: ${new Date(formData.timestamp).toLocaleString('id-ID')}
+                    `;
+                    
+                    console.log(formattedData);
+                    
+                } catch (error) {
+                    console.error('Error:', error);
+                    errorMessage.classList.remove('hidden');
+                }
+                
+                // Reset button state
+                submitBtn.disabled = false;
+                submitText.classList.remove('hidden');
+                loadingText.classList.add('hidden');
+                
+            }, 1500);
+        });
+
+        // Format currency input
+        document.getElementById('totalJaminan').addEventListener('input', function(e) {
+            let value = e.target.value;
+            if (value) {
+                // Remove any non-numeric characters except decimal point
+                value = value.replace(/[^\d.]/g, '');
+                e.target.value = value;
+            }
+        });
+
+        // Set today's date as default
+        document.getElementById('tanggalJaminan').valueAsDate = new Date();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'971768aa50567ae1',t:'MTc1NTU4Mjk5OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
